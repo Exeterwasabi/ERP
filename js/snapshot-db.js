@@ -26,9 +26,9 @@
     };
   }
   window.db = {collection:name=>query(name),batch:()=>({set:blocked,commit:blocked})};
-  window.snapshotReady = fetch('data/status.json').then(r=>{if(!r.ok)throw Error('狀態讀取失敗');return r.json();}).then(async status=>{
+  window.snapshotReady = fetch('data/status.json?v=20261204-data1', {cache:'no-store'}).then(r=>{if(!r.ok)throw Error('狀態讀取失敗');return r.json();}).then(async status=>{
     if(status.available) {
-      const r=await fetch('data/ctbc-erp-data.json'); if(!r.ok)throw Error('資料讀取失敗');
+      const r=await fetch('data/ctbc-erp-data.json?v=20261204-data1', {cache:'no-store'}); if(!r.ok)throw Error('資料讀取失敗');
       const data=await r.json(); if(!data.completeKnownCollections)throw Error('資料匯出不完整');
       collections=data.collections;
       const dates=Object.values(collections).flatMap(c=>c.documents.map(r=>r.data.date).filter(Boolean)).sort();
