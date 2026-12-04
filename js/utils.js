@@ -48,6 +48,7 @@ window.App.utils = {
 
   /* ── 日期 ── */
   today() {
+    if (window.snapshotDefaultDate) return window.snapshotDefaultDate;
     const d = new Date();
     return d.toISOString().split('T')[0]; // YYYY-MM-DD
   },

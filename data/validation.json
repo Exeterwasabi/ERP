@@ -1,0 +1,26 @@
+{
+  "validatedAt": "2026-12-04T15:22:39.554Z",
+  "exportedAt": "2026-12-04T15:20:02.807Z",
+  "sha256": "444be95860bdb27e0a7015eedac6eaf0993c7202c9f79ef88518d8e0e6bcbf6c",
+  "total": 333,
+  "counts": {
+    "ingredients": 18,
+    "meals": 4,
+    "recipes": 0,
+    "dailyMenu": 24,
+    "purchases": 121,
+    "sales": 91,
+    "waste": 47,
+    "leftover": 27,
+    "stocktake": 1
+  },
+  "dateRange": [
+    "2026-03-02",
+    "2026-04-10"
+  ],
+  "days": 24,
+  "errors": {},
+  "duplicateIds": 0,
+  "missingReferences": [],
+  "contentFlags": []
+}

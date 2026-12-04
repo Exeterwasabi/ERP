@@ -31,7 +31,9 @@
       const r=await fetch('data/ctbc-erp-data.json'); if(!r.ok)throw Error('資料讀取失敗');
       const data=await r.json(); if(!data.completeKnownCollections)throw Error('資料匯出不完整');
       collections=data.collections;
-      window.snapshotStatus='公開資料快照｜僅供查閱';
+      const dates=Object.values(collections).flatMap(c=>c.documents.map(r=>r.data.date).filter(Boolean)).sort();
+      window.snapshotDefaultDate=dates.at(-1);
+      window.snapshotStatus='公開資料快照｜'+dates[0]+'～'+dates.at(-1)+'｜預設顯示最近資料日｜僅供查閱';
     } else window.snapshotStatus='原站資料尚未匯入｜目前僅展示網頁結構，數字不代表原站營運資料';
   }).catch(e=>{window.snapshotStatus='資料載入失敗：'+e.message;});
   document.addEventListener('DOMContentLoaded',async()=>{

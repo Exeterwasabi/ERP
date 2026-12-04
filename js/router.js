@@ -133,7 +133,8 @@ window.App.router = {
 };
 
 // Bootstrap the app when DOM is ready
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  if (window.snapshotReady) await window.snapshotReady;
   // Wait for Firebase to be ready
   if (!window.db) {
     console.warn('[App] Firebase db not initialized. Please check firebase-config.js');

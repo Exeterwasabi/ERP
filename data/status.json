@@ -1,1 +1,9 @@
-{"available":false,"reason":"原站資料尚未匯出，不是零筆資料的完整備份。"}
+{
+  "available": true,
+  "exportedAt": "2026-12-04T15:20:02.807Z",
+  "total": 333,
+  "dateRange": [
+    "2026-03-02",
+    "2026-04-10"
+  ]
+}
