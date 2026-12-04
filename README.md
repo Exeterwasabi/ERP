@@ -23,4 +23,5 @@ Firestore 未登入請求回傳 403 PERMISSION_DENIED。不能把網頁檔案當
 - 本副本仍為原站程式結構，尚未驗證可獨立部署，未啟用 GitHub Pages。請先配置自己的 Firebase 專案與權限，再執行會寫入資料的原站功能。
 - 第三方程式碼保留原有授權註記；未替來源網站另行宣告授權。
 
-GitHub 上的 vendor 資源分成 vendor-part-1.zip、vendor-part-2.zip、vendor-part-3.zip；全部解壓到儲存庫根目錄即可還原 vendor/ 結構。
+本機已備妥、尚待上傳的 vendor 資源分成 vendor-part-1.zip、vendor-part-2.zip、vendor-part-3.zip；全部解壓到儲存庫根目錄即可還原 vendor/ 結構。
+
