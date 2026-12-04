@@ -94,13 +94,7 @@
         </div>
       </nav>
 
-      <div class="sidebar-footer">
-        <div class="sidebar-footer-text" style="cursor: pointer; padding: 10px; transition: all 0.2s; border-radius: var(--radius-sm);" onclick="window.auth.signOut()" onmouseover="this.style.background='var(--bg-body)'; this.style.color='var(--color-danger)';" onmouseout="this.style.background='transparent'; this.style.color='var(--text-muted)';">
-          <i class="bi bi-box-arrow-right me-2"></i>
-          <span>登出系統</span>
-        </div>
-      </div>
-    </aside>
+      <div class="sidebar-footer"><div class="sidebar-footer-text">公開展示版 · 無需登入</div></div></aside>
 
     <!-- ======== MAIN AREA ======== -->
     <div class="main-area">
@@ -115,7 +109,7 @@
         </div>
       </header>
 
-      <!-- Page Content -->
+      <div id="snapshot-status" role="status" style="padding:14px 24px;background:#fff3cd;color:#664d03;font-weight:600">資料狀態載入中…</div><!-- Page Content -->
       <main class="page-content" id="page-content">
         <div class="d-flex align-items-center justify-content-center" style="height: 60vh;">
           <div class="text-center">
@@ -177,25 +171,13 @@
     </div>
   </div>
 
-  <!-- Firebase SDK (compat) -->
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
   <!-- Bootstrap 5 JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
   <!-- App Scripts -->
-  <script src="js/firebase-config.js"></script>
-  <script>
-    // 安全驗證：如果沒有登入，自動跳轉回登入畫面
-    window.auth?.onAuthStateChanged(user => {
-      if (!user) {
-        window.location.href = 'index.html';
-      }
-    });
-  </script>
+  <script src="js/snapshot-db.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/pages/menu.js"></script>
   <script src="js/pages/dashboard.js"></script>

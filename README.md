@@ -25,3 +25,5 @@ Firestore 未登入請求回傳 403 PERMISSION_DENIED。不能把網頁檔案當
 
 本機已備妥、尚待上傳的 vendor 資源分成 vendor-part-1.zip、vendor-part-2.zip、vendor-part-3.zip；全部解壓到儲存庫根目錄即可還原 vendor/ 結構。
 
+## 公開網頁版本
+入口 index.html 與 database.html 已改為免登入、唯讀快照版，不連接原站 Firebase；原始入口留在 archive/。data/status.json 明確標記資料尚未匯入。三份 vendor ZIP 已上傳。公開頁面發布後可直接瀏覽，不需要帳號或密碼。原站資料匯出仍待完成；公開資料匯入前須另核對具體內容。
