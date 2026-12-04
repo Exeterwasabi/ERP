@@ -1,29 +1,19 @@
-# CTBC ERP 網頁備份
+# ERP 公開展示版
 
-來源：https://ctbcai.ctbc.edu.tw/ctbcerp/database.html
+網站：https://exeterwasabi.github.io/ERP/
 
-擷取日期：2026-12-04（Asia/Taipei）。私人儲存庫：https://github.com/Exeterwasabi/ERP
+無需帳號或密碼。入口使用唯讀快照，不連接原站 Firebase，不提供共用資料寫入。
 
-## 已保存
+## 已完成
 
-- 入口及主頁 HTML、自訂 CSS、Firebase 設定模板、工具函式、路由和 10 個功能模組，共 16 個站內檔案。
-- `vendor/` 保存 HTML 直接引用的第三方 JS、CSS 及 CSS 引用的字型；URL、大小和 SHA256 見 `asset-manifest.json`。原始 HTML 保留 CDN 路徑，未改造成離線網站。
-- `tools/export-data.js`：從原站已登入頁面唯讀匯出前端使用的 9 個集合。
+原站 16 個前端檔案、10 個功能模組已保存。原始入口在 archive/。16 個第三方資源分為 vendor-part-1.zip、vendor-part-2.zip、vendor-part-3.zip，全部解壓至根目錄可還原 vendor/。ZIP 已上傳且 Git blob SHA 與本機相符。來源與 SHA256 見 asset-manifest.json；公開頁仍引用 CDN。
 
-## 資料狀態：尚未取得
+## 資料尚未匯入
 
-Firestore 未登入請求回傳 403 PERMISSION_DENIED。不能把網頁檔案當作資料庫完整備份。請於原站已登入的 `database.html` 打開開發者工具 Console，執行 `tools/export-data.js`，取得 `ctbc-erp-data.json` 後交回匯入本儲存庫。腳本只讀資料，不修改原站，不匯出憑證；逐集合分頁讀取，失敗會記錄在 errors。
+data/status.json 為 available=false；畫面零值及空表不代表原站實際資料。原站未登入 API 回傳 403。tools/export-data.js 可於原站登入頁面 Console 唯讀匯出 ingredients、meals、recipes、dailyMenu、purchases、sales、waste、leftover、stocktake。取得 JSON 後需核對錯誤、筆數與公開內容再匯入。未知集合、子集合、規則、索引、帳號及 Storage 未備份。
 
-已知集合：ingredients、meals、recipes、dailyMenu、purchases、sales、waste、leftover、stocktake。
+## 驗證
 
-## 範圍及使用限制
+2026-12-04 Asia/Taipei：公開網址 HTTP 200；瀏覽器首頁、每日菜單切換均無登入提示。快照篩選、排序、限制筆數、單筆讀取和禁止寫入測試通過。
 
-- 未取得伺服器原始碼、Firestore 規則／索引、未知集合或子集合、Firebase Authentication 帳號、Storage 檔案。完整後端備份需專案管理者另行匯出。
-- 依專案規範，Firebase Web API key 已替換成占位字串；未保存密碼、Cookie 或登入 session。
-- 本副本仍為原站程式結構，尚未驗證可獨立部署，未啟用 GitHub Pages。請先配置自己的 Firebase 專案與權限，再執行會寫入資料的原站功能。
-- 第三方程式碼保留原有授權註記；未替來源網站另行宣告授權。
-
-本機已備妥、尚待上傳的 vendor 資源分成 vendor-part-1.zip、vendor-part-2.zip、vendor-part-3.zip；全部解壓到儲存庫根目錄即可還原 vendor/ 結構。
-
-## 公開網頁版本
-入口 index.html 與 database.html 已改為免登入、唯讀快照版，不連接原站 Firebase；原始入口留在 archive/。data/status.json 明確標記資料尚未匯入。三份 vendor ZIP 已上傳。公開頁面發布後可直接瀏覽，不需要帳號或密碼。原站資料匯出仍待完成；公開資料匯入前須另核對具體內容。
+來源：https://ctbcai.ctbc.edu.tw/ctbcerp/database.html 。Firebase Web API key 已遮罩；未保存密碼、Cookie 或 session；原站權限未修改。第三方資源保留原授權註記。
